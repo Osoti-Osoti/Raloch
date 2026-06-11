@@ -1,0 +1,45 @@
+section,field_name,label,type,required,choices_or_validation,skip_logic
+Officer and nursery details,report_date,Report date,date,yes,Must not be in the future,Always show
+Officer and nursery details,officer_name,Field officer name,text,yes,Auto-fill from Microsoft 365 profile,Always show
+Officer and nursery details,officer_email,Field officer email,text,yes,Auto-fill from signed-in user; validate email,Always show
+Officer and nursery details,organization,Organization,text,yes,Default to Vi Agroforestry,Always show
+Officer and nursery details,county,County,text,yes,Default to Trans Nzoia,Always show
+Officer and nursery details,location_town,Town/location,text,yes,Default to Kitale,Always show
+Officer and nursery details,nursery_name,Nursery or sales point name,text,yes,Free text or lookup list,Always show
+Activity selection,activity_type,What seedling activity happened today?,choice,yes,"Potted; Sold; Both; No activity",Always show
+Activity selection,has_potted_seedlings,Were any seedlings potted today?,yes_no,yes,Yes or No,Show if activity_type is Potted or Both
+Activity selection,has_sold_seedlings,Were any seedlings sold today?,yes_no,yes,Yes or No,Show if activity_type is Sold or Both
+Potted seedlings,potted_species_1,Species potted 1,choice,conditional,Must exist in Species reference list,Show if has_potted_seedlings is Yes
+Potted seedlings,potted_quantity_1,Quantity potted 1,number,conditional,Whole number greater than 0,Show if potted_species_1 is not blank
+Potted seedlings,potted_comments_1,Comments for potted species 1,long_text,no,Optional,Show if potted_species_1 is not blank
+Potted seedlings,potted_species_2,Species potted 2,choice,no,Must exist in Species reference list,Show if has_potted_seedlings is Yes and officer adds another row
+Potted seedlings,potted_quantity_2,Quantity potted 2,number,conditional,Whole number greater than 0,Show if potted_species_2 is not blank
+Potted seedlings,potted_comments_2,Comments for potted species 2,long_text,no,Optional,Show if potted_species_2 is not blank
+Potted seedlings,potted_species_3,Species potted 3,choice,no,Must exist in Species reference list,Show if has_potted_seedlings is Yes and officer adds another row
+Potted seedlings,potted_quantity_3,Quantity potted 3,number,conditional,Whole number greater than 0,Show if potted_species_3 is not blank
+Potted seedlings,potted_comments_3,Comments for potted species 3,long_text,no,Optional,Show if potted_species_3 is not blank
+Sold seedlings,sold_species_1,Species sold 1,choice,conditional,Must exist in Species reference list,Show if has_sold_seedlings is Yes
+Sold seedlings,sold_quantity_1,Quantity sold 1,number,conditional,Whole number greater than 0,Show if sold_species_1 is not blank
+Sold seedlings,buyer_type_1,Buyer type 1,choice,conditional,"Individual walk-in; Farmer group; Institution; NGO/project; Other named buyer",Show if sold_species_1 is not blank
+Sold seedlings,buyer_name_1,Buyer name 1,text,conditional,Required for Farmer group; Institution; NGO/project; Other named buyer,Show if buyer_type_1 is not Individual walk-in
+Sold seedlings,amount_received_1,Amount received 1,currency,no,Number greater than or equal to 0,Show if sold_species_1 is not blank and revenue tracking is enabled
+Sold seedlings,sold_comments_1,Comments for sold species 1,long_text,no,Optional,Show if sold_species_1 is not blank
+Sold seedlings,sold_species_2,Species sold 2,choice,no,Must exist in Species reference list,Show if has_sold_seedlings is Yes and officer adds another row
+Sold seedlings,sold_quantity_2,Quantity sold 2,number,conditional,Whole number greater than 0,Show if sold_species_2 is not blank
+Sold seedlings,buyer_type_2,Buyer type 2,choice,conditional,"Individual walk-in; Farmer group; Institution; NGO/project; Other named buyer",Show if sold_species_2 is not blank
+Sold seedlings,buyer_name_2,Buyer name 2,text,conditional,Required for Farmer group; Institution; NGO/project; Other named buyer,Show if buyer_type_2 is not Individual walk-in
+Sold seedlings,amount_received_2,Amount received 2,currency,no,Number greater than or equal to 0,Show if sold_species_2 is not blank and revenue tracking is enabled
+Sold seedlings,sold_comments_2,Comments for sold species 2,long_text,no,Optional,Show if sold_species_2 is not blank
+Sold seedlings,sold_species_3,Species sold 3,choice,no,Must exist in Species reference list,Show if has_sold_seedlings is Yes and officer adds another row
+Sold seedlings,sold_quantity_3,Quantity sold 3,number,conditional,Whole number greater than 0,Show if sold_species_3 is not blank
+Sold seedlings,buyer_type_3,Buyer type 3,choice,conditional,"Individual walk-in; Farmer group; Institution; NGO/project; Other named buyer",Show if sold_species_3 is not blank
+Sold seedlings,buyer_name_3,Buyer name 3,text,conditional,Required for Farmer group; Institution; NGO/project; Other named buyer,Show if buyer_type_3 is not Individual walk-in
+Sold seedlings,amount_received_3,Amount received 3,currency,no,Number greater than or equal to 0,Show if sold_species_3 is not blank and revenue tracking is enabled
+Sold seedlings,sold_comments_3,Comments for sold species 3,long_text,no,Optional,Show if sold_species_3 is not blank
+GPS and media,latitude,GPS latitude,decimal,yes,Captured from device GPS,Always show before submit
+GPS and media,longitude,GPS longitude,decimal,yes,Captured from device GPS,Always show before submit
+GPS and media,gps_accuracy_meters,GPS accuracy in meters,number,no,Capture if available from device,Always show before submit
+GPS and media,verification_photo,Verification photo,image,conditional,JPG or PNG; required for sold activity or supervisor policy,Always show before submit
+Review and submit,notes,General notes,long_text,no,Optional,Always show
+Review and submit,officer_confirmation,I confirm this report is accurate,yes_no,yes,Must be Yes before submit,Always show
+Review and submit,sync_status,Sync status,choice,yes,"Draft; Pending sync; Synced; Sync failed",Managed by Power Apps
